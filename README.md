@@ -40,8 +40,8 @@ numarket Glow, from the marketing site:
 - Alert `#E07A5F` (issue, not a harsh red)
 - Paper `#F4FBF8`
 
-## Publish
+## Where this lives
 
-`thepacheco/numarket-website` is readable. `thepacheco/numarket-platform` is not (404 from this login). Do not push this app into the marketing repo.
+This is its own repo: [thepacheco/numarket-operations](https://github.com/thepacheco/numarket-operations). It is not inside `numarket-website` and it is not the portal at `app.numarket.us`.
 
-To drop these files into the portal, make `numarket-platform` visible to this GitHub login, or make a public folder and say the name. Otherwise publish this preview from the Grok app. That is the surface that exists today.
+`thepacheco/numarket-website` stays the marketing site. `thepacheco/numarket-platform` was not visible from this login. Copy `src/components/keel`, `src/data/keel.ts`, `src/lib/keel-store.ts`, `src/lib/keel-ask.ts`, and the Glow tokens in `src/styles.css` into the portal when that repo is shared. Handoff notes are in `docs/CLAUDE.md`.
