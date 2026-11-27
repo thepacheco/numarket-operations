@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-ink: #0b1f2e;
+  --color-surface: #ffffff;
+  --color-raised: #eef8f4;
+  --color-paper: #f4fbf8;
+  --color-muted: #5c7380;
+  --color-line: #d5e8e4;
+  --color-brass: #38a3a5;
+  --color-glow: #80ed99;
+  --color-alert: #e07a5f;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    height: 100%;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes keel-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-alert) 40%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes keel-tape {
+  0% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+.keel-pin {
+  position: relative;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.keel-pin-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-muted);
+  box-shadow: 0 0 0 2px var(--color-paper);
+}
+
+.keel-pin[data-status="watch"] .keel-pin-dot {
+  background: var(--color-brass);
+}
+
+.keel-pin[data-status="alert"] .keel-pin-dot {
+  background: var(--color-alert);
+  animation: keel-pulse 1.8s ease-out infinite;
+}
+
+.keel-pin[data-kind="flight"] .keel-pin-dot {
+  width: 0;
+  height: 0;
+  border-radius: 0;
+  background: transparent;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 12px solid var(--color-brass);
+  box-shadow: none;
+}
+
+.keel-pin[data-kind="flight"][data-status="alert"] .keel-pin-dot {
+  border-bottom-color: var(--color-alert);
+}
+
+.keel-pin[data-kind="flight"][data-status="ok"] .keel-pin-dot {
+  border-bottom-color: var(--color-ink);
+}
+
+.keel-pin.is-on .keel-pin-dot {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+.keel-pin-label {
+  position: absolute;
+  top: 2.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.keel-pin.is-on .keel-pin-label {
+  border-color: var(--color-brass);
+  color: var(--color-brass);
+}
+
+.keel-map {
+  isolation: isolate;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.maplibregl-marker {
+  z-index: 1 !important;
+}
+
+.keel-map-far .maplibregl-marker,
+.keel-map-far .keel-pin {
+  display: none !important;
+}
+
+.keel-spin {
+  display: grid;
+  place-items: center;
+  color: var(--color-brass);
+}
+
+.keel-pin[data-status="alert"] .keel-spin {
+  color: var(--color-alert);
+}
+
+.keel-live {
+  animation: keel-tape 1.6s ease-in-out infinite;
+}
+
+.maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--color-paper) 88%, transparent) !important;
+  color: var(--color-muted) !important;
+  font-family: var(--font-mono);
+  font-size: 0.65rem !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--color-brass) !important;
+}
+
+.maplibregl-ctrl-group {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-line) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--color-line) !important;
+}
+
+.keel-brain {
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in srgb, var(--color-brass) 12%, var(--color-paper)),
+    var(--color-paper) 64%
+  );
+}
+
+.keel-orb {
+  border: 1px solid color-mix(in srgb, var(--color-brass) 55%, white);
+  background: radial-gradient(circle at 32% 28%, white, var(--color-brass) 74%);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-brass) 22%, transparent);
+  color: var(--color-ink);
+}
+
+.keel-orb[data-tone="alert"] {
+  border-color: color-mix(in srgb, var(--color-alert) 60%, white);
+  background: radial-gradient(circle at 32% 28%, white, var(--color-alert) 76%);
+}
+
+.keel-orb[data-tone="ink"] {
+  background: radial-gradient(circle at 32% 28%, white, color-mix(in srgb, var(--color-ink) 28%, white) 78%);
+}
+
+.keel-orb[data-tone="glow"] {
+  background: radial-gradient(circle at 32% 28%, white, var(--color-glow) 72%);
+}
+
+.keel-orb[data-ring="out"] {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.keel-orb.is-on {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-glow) 80%, transparent);
+}
+
+.keel-blip {
+  background: var(--color-alert);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-alert) 28%, transparent);
+  animation: keel-pulse 1.8s ease-out infinite;
+}
+
+.keel-floor {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-brass) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-brass) 18%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.keel-node {
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+.keel-node[data-kind="site"] {
+  background: color-mix(in srgb, var(--color-brass) 12%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-brass) 45%, var(--color-line));
+}
+
+.keel-node[data-status="watch"] {
+  border-color: var(--color-brass);
+}
+
+.keel-node[data-status="alert"] {
+  border-color: var(--color-alert);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-alert) 18%, transparent);
+}
+
+.keel-node.is-on {
+  border-color: var(--color-brass);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-glow) 70%, transparent);
+}
+
+.keel-link {
+  stroke: var(--color-brass);
+  stroke-opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keel-pin[data-status="alert"] .keel-pin-dot,
+  .keel-live,
+  .keel-blip {
+    animation: none;
+  }
+}
